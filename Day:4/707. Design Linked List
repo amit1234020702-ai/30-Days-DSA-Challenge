@@ -1,0 +1,575 @@
+
+Problem List
+
+
+
+
+
+
+0
+
+avatar
+Avatar
+Amit sharma
+Access all features with our Premium subscription!
+myLists
+My Lists
+favorites
+Favorites
+notebook
+Notebook
+progress
+Progress
+points
+Points
+Try New Features
+Orders
+My Playgrounds
+Settings
+Appearance
+Sign Out
+Premium
+Description
+Editorial
+Editorial
+Solutions
+Solutions
+Submissions
+Submissions
+
+
+Code
+Testcase
+Testcase
+Test Result
+707. Design Linked List
+Medium
+Topics
+premium lock icon
+Companies
+Design your implementation of the linked list. You can choose to use a singly or doubly linked list.
+A node in a singly linked list should have two attributes: val and next. val is the value of the current node, and next is a pointer/reference to the next node.
+If you want to use the doubly linked list, you will need one more attribute prev to indicate the previous node in the linked list. Assume all nodes in the linked list are 0-indexed.
+
+Implement the MyLinkedList class:
+
+MyLinkedList() Initializes the MyLinkedList object.
+int get(int index) Get the value of the indexth node in the linked list. If the index is invalid, return -1.
+void addAtHead(int val) Add a node of value val before the first element of the linked list. After the insertion, the new node will be the first node of the linked list.
+void addAtTail(int val) Append a node of value val as the last element of the linked list.
+void addAtIndex(int index, int val) Add a node of value val before the indexth node in the linked list. If index equals the length of the linked list, the node will be appended to the end of the linked list. If index is greater than the length, the node will not be inserted.
+void deleteAtIndex(int index) Delete the indexth node in the linked list, if the index is valid.
+ 
+
+Example 1:
+
+Input
+["MyLinkedList", "addAtHead", "addAtTail", "addAtIndex", "get", "deleteAtIndex", "get"]
+[[], [1], [3], [1, 2], [1], [1], [1]]
+Output
+[null, null, null, null, 2, null, 3]
+
+Explanation
+MyLinkedList myLinkedList = new MyLinkedList();
+myLinkedList.addAtHead(1);
+myLinkedList.addAtTail(3);
+myLinkedList.addAtIndex(1, 2);    // linked list becomes 1->2->3
+myLinkedList.get(1);              // return 2
+myLinkedList.deleteAtIndex(1);    // now the linked list is 1->3
+myLinkedList.get(1);              // return 3
+ 
+
+Constraints:
+
+0 <= index, val <= 1000
+Please do not use the built-in LinkedList library.
+At most 2000 calls will be made to get, addAtHead, addAtTail, addAtIndex and deleteAtIndex.
+ 
+
+Seen this question in a real interview before?
+1/6
+Yes
+No
+Accepted
+5,40,127/1.7M
+Acceptance Rate
+31.2%
+Topics
+icon
+Companies
+Similar Questions
+Discussion (122)
+
+
+Choose a type
+
+
+
+
+
+
+
+
+
+
+
+Read more
+
+
+
+
+
+
+
+Read more
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Read more
+
+
+
+
+
+
+
+
+
+Read more
+Copyright © 2026 LeetCode. All rights reserved.
+
+3.2K
+
+
+122
+
+10 Online
+Java
+Auto
+
+
+
+
+
+class MyLinkedList {
+
+    public MyLinkedList() {
+        
+    }
+    
+    public int get(int index) {
+        
+    }
+    
+    public void addAtHead(int val) {
+        
+    }
+    
+    public void addAtTail(int val) {
+        
+    }
+    
+    public void addAtIndex(int index, int val) {
+        
+    }
+    
+    public void deleteAtIndex(int index) {
+        
+    }
+}
+
+/**
+ * Your MyLinkedList object will be instantiated and called as such:
+ * MyLinkedList obj = new MyLinkedList();
+ * int param_1 = ob
+16171819202122232425151314111210987654321
+Saved
+Problem List
+1 Question
+707
+
+
+707. Design Linked List
+Med.
+LeetCode 707 – Design Linked List (Java)
+Medium Linked List
+
+This is an important Linked List design problem. Let's understand it step by step.
+
+1. What do we need to implement?
+We need to create our own Linked List without using Java's built-in LinkedList.
+
+We need 5 operations:
+
+Method
+
+Work
+
+get(index)
+
+Get value at an index
+
+addAtHead(val)
+
+Insert at beginning
+
+addAtTail(val)
+
+Insert at end
+
+addAtIndex(index,val)
+
+Insert at a particular index
+
+deleteAtIndex(index)
+
+Delete a node
+
+2. Understand Node structure
+Every node contains two things:
+
+val → stores the value.
+
+next → stores the address/reference of the next node.
+
+Example:
+
+1
+
+Node
+2
+
+Node
+3
+
+Node
+null
+
+1 → 2 → 3 → null
+
+3. Complete Java Solution
+We'll use a Singly Linked List with a dummy head node. This makes insertion and deletion easier.
+
+
+class MyLinkedList {
+
+    class Node {
+        int val;
+        Node next;
+
+        Node(int val) {
+            this.val = val;
+            this.next = null;
+        }
+    }
+
+    Node head;
+    int size;
+
+    public MyLinkedList() {
+        head = new Node(0); // Dummy node
+        size = 0;
+    }
+
+    public int get(int index) {
+
+        if (index < 0 || index >= size) {
+            return -1;
+        }
+
+        Node curr = head.next;
+
+        for (int i = 0; i < index; i++) {
+            curr = curr.next;
+        }
+
+        return curr.val;
+    }
+
+    public void addAtHead(int val) {
+        addAtIndex(0, val);
+    }
+
+    public void addAtTail(int val) {
+        addAtIndex(size, val);
+    }
+
+    public void addAtIndex(int index, int val) {
+
+        if (index < 0) {
+            index = 0;
+        }
+
+        if (index > size) {
+            return;
+        }
+
+        Node prev = head;
+
+        for (int i = 0; i < index; i++) {
+            prev = prev.next;
+        }
+
+        Node newNode = new Node(val);
+
+        newNode.next = prev.next;
+        prev.next = newNode;
+
+        size++;
+    }
+
+    public void deleteAtIndex(int index) {
+
+        if (index < 0 || index >= size) {
+            return;
+        }
+
+        Node prev = head;
+
+        for (int i = 0; i < index; i++) {
+            prev = prev.next;
+        }
+
+        prev.next = prev.next.next;
+
+        size--;
+    }
+}
+
+4. Dry Run
+Let's understand the example.
+
+Step 1: addAtHead(1)
+
+1 → null
+
+Step 2: addAtTail(3)
+
+1 → 3 → null
+
+Step 3: addAtIndex(1, 2)
+
+1 → 2 → 3 → null
+
+Step 4: get(1)
+
+Answer = 2
+
+Step 5: deleteAtIndex(1)
+
+1 → 3 → null
+
+Step 6: get(1)
+
+Answer = 3
+
+5. Important concepts to remember
+Why do we use a dummy head?
+
+Because inserting or deleting the first actual node becomes easier. We don't need separate special logic for the first node.
+
+Why do we maintain size?
+
+To check whether an index is valid and to know where the tail insertion should happen.
+
+How does insertion work?
+
+newNode.next = prev.next;
+prev.next = newNode;
+
+First connect the new node to the next node, then connect the previous node to the new node.
+
+6. Time Complexity
+Operation
+
+Time
+
+get()
+
+O(n)
+
+addAtHead()
+
+O(1)
+
+addAtTail()
+
+O(n)
+
+addAtIndex()
+
+O(n)
+
+deleteAtIndex()
+
+O(n)
+
+Space complexity: O(n).
+
+7. Test your understanding
+Question 1: Suppose the Linked List is:
+
+10 → 20 → 30 → null
+
+What will happen after addAtIndex(1, 15)?
+
+
+10 → 20 → 15 → 30
+
+10 → 15 → 20 → 30
+
+15 → 10 → 20 → 30
+
+10 → 20 → 30 → 15
+Next: First understand this implementation properly. Then we'll solve another Linked List problem step by step.
+
+class MyLinkedList {
+
+    public MyLinkedList() {
+        
+    }
+    
+    public int get(int index) {
+        
+    }
+    
+    public void addAtHead(int val) {
+        
+    }
+    
+    public void addAtTail(int val) {
+        
+    }
+    
+    public void addAtIndex(int index, int val) {
+        
+    }
+    
+    public void deleteAtIndex(int index) {
+        
+    }
+}
+
+/**
+ * Your MyLinkedList object will be instantiated and called as such:
+ * MyLinkedList obj = new MyLinkedList();
+ * int param_1 = obj.get(index);
+ * obj.addAtHead(val);
+ * obj.addAtTail(val);
+ * obj.addAtIndex(index,val);
+ * obj.deleteAtIndex(index);
+ */
+Paste this complete solution directly into LeetCode. It follows the exact class structure provided by LeetCode.
+
+
+class MyLinkedList {
+
+    class Node {
+        int val;
+        Node next;
+
+        Node(int val) {
+            this.val = val;
+            this.next = null;
+        }
+    }
+
+    Node head;
+    int size;
+
+    public MyLinkedList() {
+        head = new Node(0);
+        size = 0;
+    }
+
+    public int get(int index) {
+
+        if (index < 0 || index >= size) {
+            return -1;
+        }
+
+        Node curr = head.next;
+
+        for (int i = 0; i < index; i++) {
+            curr = curr.next;
+        }
+
+        return curr.val;
+    }
+
+    public void addAtHead(int val) {
+        addAtIndex(0, val);
+    }
+
+    public void addAtTail(int val) {
+        addAtIndex(size, val);
+    }
+
+    public void addAtIndex(int index, int val) {
+
+        if (index < 0) {
+            index = 0;
+        }
+
+        if (index > size) {
+            return;
+        }
+
+        Node prev = head;
+
+        for (int i = 0; i < index; i++) {
+            prev = prev.next;
+        }
+
+        Node newNode = new Node(val);
+
+        newNode.next = prev.next;
+        prev.next = newNode;
+
+        size++;
+    }
+
+    public void deleteAtIndex(int index) {
+
+        if (index < 0 || index >= size) {
+            return;
+        }
+
+        Node prev = head;
+
+        for (int i = 0; i < index; i++) {
+            prev = prev.next;
+        }
+
+        prev.next = prev.next.next;
+
+        size--;
+    }
+}
+
+Ready to submit
+Important: Don't add Main class or main() method. LeetCode automatically creates the object and calls these methods.
+
+
+
+
+
