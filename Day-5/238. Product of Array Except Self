@@ -1,3 +1,6 @@
+///https://www.youtube.com/watch?v=6GQEudo87tM
+
+
 class Solution {
     public int[] productExceptSelf(int[] nums) {
         // int n=nums.length;
