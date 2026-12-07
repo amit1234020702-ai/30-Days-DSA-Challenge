@@ -1,0 +1,39 @@
+class Solution {
+    public int maxArea(int[] height) {
+        // int left=0;
+        // int right=height.length-1;;
+        // int maxArea=0;
+        // while(left<right){
+        //     int width=right-left;
+        //     int h=Math.min(height[left],height[right]);
+        //     int area=width*h;
+        //     maxArea=Math.max(maxArea,area);
+        //     if(height[left]<height[right]){
+        //         left++;
+        //     }else{
+        //         right--;
+        //     }
+        // }
+        // return maxArea;
+
+        //second method
+
+
+o(n)
+//lin yt=
+
+
+    int i=0;
+    int j=height.length-1;
+    int ans=0;
+    while(i<j){
+        ans=Math.max(ans,(j-i)*Math.min(height[i],height[j]));
+        if(height[i]<=height[j]){
+            i++;
+        }else{
+            j--;
+        }
+    }
+      return ans;
+    }
+}
