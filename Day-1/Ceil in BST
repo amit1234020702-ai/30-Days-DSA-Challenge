@@ -32,3 +32,17 @@ class Solution {
         return ceil;
     }
 }
+
+//\[
+Ceil(x) = \text{Smallest value } \geq x
+\]
+
+- root.data == x: Exact value mil gayi, return kar do.
+- x < root.data: Current node possible ceil hai, isliye ceil update karo aur left jao.
+- x > root.data: Current node ceil nahi ho sakta, right jao.
+- root == null: Jo smallest possible ceil mila hai, return kar do.
+
+
+Complexity	Answer
+Time	\(O(h)\)
+Auxiliary Space	\(O(1)\)
