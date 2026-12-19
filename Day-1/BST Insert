@@ -6,7 +6,7 @@ class Solution {
         }
         if(key<root.data){
             root.left=insert(root.left,key);
-        } 
+        }  
         else if(key>root.data){
             root.right=insert(root.right,key);
         }
@@ -14,3 +14,5 @@ class Solution {
     }
 }
 
+- Time: \(O(h)\), where h is the height of the BST.
+- Auxiliary Space: \(O(h)\), due to recursion.
