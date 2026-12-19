@@ -26,3 +26,16 @@ class Solution {
         return ans;
     }
 }
+
+\[
+Floor(k) = \text{Largest value } \leq k
+\]
+Complexity	Answer
+Time	\(O(h)\)
+Auxiliary Space	\(O(1)\)
+
+- root.data == k: Exact match mil gaya, return karo.
+- root.data < k: Current value possible floor hai. ans update karo aur right jao.
+- root.data > k: Current value floor nahi ho sakti, left jao.
+- root == null: Final answer return karo.
+
