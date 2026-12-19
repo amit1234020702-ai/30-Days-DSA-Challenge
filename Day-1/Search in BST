@@ -22,3 +22,6 @@ class Solution {
         else return search(root.right,key);
     }
 }
+omplexity	Answer
+Time	\(O(h)\)
+Auxiliary Space	\(O(h)\)
