@@ -16,3 +16,7 @@ class Solution {
         
     }  
 }
+
+Complexity	Answer
+Time Complexity	\(O(n)\)
+Space Complexity	\(O(n)\)
