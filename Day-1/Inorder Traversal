@@ -15,3 +15,7 @@ class Solution {
     }
     
 }
+
+Complexity	Answer
+Time	\(O(n)\)
+Auxiliary Space	\(O(h)\) recursion stack
