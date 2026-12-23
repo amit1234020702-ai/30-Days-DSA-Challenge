@@ -1,0 +1,35 @@
+nput: a[] = [1, 2, 5, 4, 0], b[] = [2, 4, 5, 0, 1]
+Output: true
+Explanation: Both arrays contain the same elements and can be rearranged to [0, 1, 2, 4, 5]. Therefore, the output is true.
+
+
+
+
+
+class Solution {
+    public boolean checkPermutation(int[] a, int[] b) {
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        // Count frequency of array a
+        for (int num : a) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+
+        // Check frequency using array b
+        for (int num : b) {
+
+            if (!map.containsKey(num)) {
+                return false;
+            }
+
+            map.put(num, map.get(num) - 1);
+
+            if (map.get(num) == 0) {
+                map.remove(num);
+            }
+        }
+
+        return map.isEmpty();
+    }
+}
