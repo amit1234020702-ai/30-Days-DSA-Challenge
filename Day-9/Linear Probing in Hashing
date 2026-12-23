@@ -1,0 +1,29 @@
+Input: arr[] = [3, 11, 10], m = 3
+Output: [3, 10, 11]
+Explanation: 
+3 % 3 = 0, So insert 3 in hashtable[0],
+11 % 3 = 2, So insert 11 in hashtable[2], 
+10 % 3 = 1, So insert 10 in hashtable[1].  
+
+
+class Solution {
+    public ArrayList<Integer> linearProbing(int[] arr, int m) {
+        // code here
+        ArrayList<Integer> hash=new ArrayList<>();
+        for(int i=0;i<m;i++){
+            hash.add(-1);
+        }
+        for(int num:arr){
+            int index=num%m;
+            int count=0;
+            while(hash.get(index)!=-1 && hash.get(index)!=num && count<m){
+                index=(index+1)%m;
+                count++;
+            }
+            if(hash.get(index)==-1){
+                hash.set(index,num);
+        }
+        }
+        return hash;
+    }
+}
