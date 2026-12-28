@@ -1,0 +1,36 @@
+import java.util.HashSet;
+
+public class GFG {
+    public static boolean checkWithinK(int[] arr, int k)
+    {
+        // Creates an empty hashset
+        HashSet<Integer> s = new HashSet<>();
+
+        // Traverse the input array
+        for (int i = 0; i < arr.length; i++) {
+
+            // If already present in hash, then we found
+            // a duplicate within k distance
+            if (s.contains(arr[i]))
+                return true;
+
+            // Add this item to hashset
+            s.add(arr[i]);
+
+            // Remove the element that is now k+1 positions
+            // away
+            if (i >= k)
+                s.remove(arr[i - k]);
+        }
+        return false;
+    }
+
+    public static void main(String[] args)
+    {
+        int[] arr = { 1, 5, 4, 5, 1 };
+        int k = 3;
+
+        System.out.println(checkWithinK(arr, k) ? "true"
+                                                : "false");
+    }
+}
