@@ -1,0 +1,334 @@
+
+String s = "banana";
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+class Solution {
+    public void characterFrequency(String s) {
+
+        int[] freq = new int[128];
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            freq[ch]++;
+        }
+
+        for (int i = 0; i < 128; i++) {
+
+            if (freq[i] > 0) {
+                System.out.println((char)i + " = " + freq[i]);
+            }
+        }
+    }
+}
+///////////////////////////////////////////////////////////
+Count Uppercase and Lowercase Letters
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "Hello";
+
+        int upper = 0;
+        int lower = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (ch >= 'A' && ch <= 'Z') {
+                upper++;
+            }
+            else if (ch >= 'a' && ch <= 'z') {
+                lower++;
+            }
+        }
+
+        System.out.println("Uppercase = " + upper);
+        System.out.println("Lowercase = " + lower);
+    }
+}..............................................................
+
+
+Count Digits in a String
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "abc123";
+        int count = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (ch >= '0' && ch <= '9') {
+                count++;
+            }
+        }
+
+        System.out.println("Digits = " + count);
+    }
+}
+................................................................
+
+
+Count Special Characters
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "a@b#12";
+        int count = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (!((ch >= 'A' && ch <= 'Z') ||
+                  (ch >= 'a' && ch <= 'z') ||
+                  (ch >= '0' && ch <= '9'))) {
+
+                count++;
+            }
+        }
+
+        System.out.println("Special Characters = " + count);
+    }
+}
+.....................................................................
+
+Count Spaces in a String
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "Java Developer";
+        int count = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (ch == ' ') {
+                count++;
+            }
+        }
+
+        System.out.println("Spaces = " + count);
+    }
+}
+..................................................................
+Find Frequency of Digits 0–9
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "112233";
+
+        int[] freq = new int[10];
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (ch >= '0' && ch <= '9') {
+                freq[ch - '0']++;
+            }
+        }
+
+        for (int i = 0; i < 10; i++) {
+
+            if (freq[i] > 0) {
+                System.out.println(i + " = " + freq[i]);
+            }
+        }
+    }
+}
+.....................................................................
+
+Check Whether All Characters Are Unique
+
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "hello";
+
+        int[] freq = new int[128];
+
+        boolean unique = true;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (freq[ch] > 0) {
+                unique = false;
+                break;
+            }
+
+            freq[ch]++;
+        }
+
+        if (unique) {
+            System.out.println("All characters are unique");
+        } else {
+            System.out.println("Characters are not unique");
+        }
+    }
+    ...........................................................
+Find the Second Most Frequent Character
+
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "aabbccc";
+
+        int[] freq = new int[128];
+
+        for (int i = 0; i < s.length(); i++) {
+            freq[s.charAt(i)]++;
+        }
+
+        int first = 0;
+        int second = 0;
+        char result = ' ';
+
+        for (int i = 0; i < 128; i++) {
+
+            if (freq[i] > first) {
+                second = first;
+                first = freq[i];
+            }
+            else if (freq[i] > second && freq[i] < first) {
+                second = freq[i];
+            }
+        }
+
+        for (int i = 0; i < 128; i++) {
+            if (freq[i] == second && second > 0) {
+                result = (char)i;
+                break;
+            }
+        }
+
+        if (second == 0) {
+            System.out.println("Second frequency not found");
+        } else {
+            System.out.println("Second most frequent = " + result);
+            System.out.println("Frequency = " + second);
+        }
+    }
+}
+.........................................................................
+Check Whether Two Strings Have Same Frequency
+class Solution {
+    public static void main(String[] args) {
+
+        String s1 = "aabb";
+        String s2 = "bbaa";
+
+        int[] freq = new int[128];
+
+        if (s1.length() != s2.length()) {
+            System.out.println(false);
+            return;
+        }
+
+        for (int i = 0; i < s1.length(); i++) {
+            freq[s1.charAt(i)]++;
+        }
+
+        for (int i = 0; i < s2.length(); i++) {
+            freq[s2.charAt(i)]--;
+        }
+
+        boolean same = true;
+
+        for (int i = 0; i < 128; i++) {
+            if (freq[i] != 0) {
+                same = false;
+                break;
+            }
+        }
+
+        System.out.println(same);
+    }
+}
+
+.....................................................................
+
+Find Character with Odd Frequency
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "aabbc";
+
+        int[] freq = new int[128];
+
+        for (int i = 0; i < s.length(); i++) {
+            freq[s.charAt(i)]++;
+        }
+
+        for (int i = 0; i < 128; i++) {
+
+            if (freq[i] > 0 && freq[i] % 2 != 0) {
+                System.out.println((char)i + " = " + freq[i]);
+            }
+        }
+    }
+}
+
+............................................................................
+
+Find the Most Frequent Digit in a String
+
+class Solution {
+    public static void main(String[] args) {
+
+        String s = "122333";
+
+        int[] freq = new int[10];
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (ch >= '0' && ch <= '9') {
+                freq[ch - '0']++;
+            }
+        }
+
+        int max = 0;
+        int result = -1;
+
+        for (int i = 0; i < 10; i++) {
+
+            if (freq[i] > max) {
+                max = freq[i];
+                result = i;
+            }
+        }
+
+        if (result != -1) {
+            System.out.println(result + " = " + max);
+        } else {
+            System.out.println("No digits found");
+        }
+    }
+}
+
+
+
+
+
+
+
+    
+}
+
+
+
+
+
+
+
+
+
