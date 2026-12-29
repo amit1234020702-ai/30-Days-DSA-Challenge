@@ -1,0 +1,40 @@
+class Solution {
+    public String removeSpaces(String s) {
+        // code here
+        StringBuilder sb=new StringBuilder();
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            if(ch!=' '){
+                sb.append(ch);
+            }
+        }
+        return sb.toString();
+    }
+}
+
+
+- Time: O(n)
+- Space: O(n)
+//////////////////////////////////
+
+method 02
+
+class Solution {
+    String modify(String s) {
+
+        char[] arr = s.toCharArray();
+
+        int index = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] != ' ') {
+                arr[index] = arr[i];
+                index++;
+            }
+        }
+
+        return new String(arr, 0, index);
+    }
+}
+
